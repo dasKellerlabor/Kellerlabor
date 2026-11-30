@@ -43,7 +43,7 @@ Du solltest wissen, was du installierst. Die Datei hat vier Teile:
 | Template `Bundesliga Spieltagsdaten` | holt die Spiele des Spieltags und bereitet sie für die Karte auf | alle 30 s nur während laufender Spiele, sonst stündlich |
 | Template `Bundesliga Tabellendaten` | holt die Tabelle | nach Ergebnisänderungen, sonst stündlich |
 
-**Externe Adressen:** nur `api.openligadb.de` (Spieltag, Spiele, Tabelle). Die Karte lädt die Vereinslogos von OpenLigaDB, ein einzelnes Logo (Leverkusen) von Wikipedia, weil das Original nicht angezeigt wird.
+**Externe Adressen:** Home Assistant fragt nur `api.openligadb.de` ab (Spieltag, Spiele, Tabelle). Die Vereinslogos lädt dein Browser von den Bild-Adressen, die OpenLigaDB mitliefert. Für ein Logo (Leverkusen) ist eine eigene Adresse bei Wikimedia eingetragen, weil das gelieferte Bild nicht angezeigt wurde.
 
 **Nicht enthalten:** keine Passwörter, keine API-Schlüssel, kein Konto, keine Daten aus deinem Home Assistant, die nach außen gehen.
 
