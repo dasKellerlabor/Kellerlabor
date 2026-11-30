@@ -32,6 +32,21 @@ homeassistant:
 3. Unter Entwicklerwerkzeuge → Zustände nach `bundesliga` suchen. Es sollten u. a. `sensor.bundesliga_aktueller_spieltag`, `sensor.bundesliga_spieltagsdaten` und `sensor.bundesliga_tabellendaten` erscheinen.
 4. Dashboard bearbeiten → Karte hinzufügen → Manuell → Inhalt der beiden Karten-Dateien einfügen.
 
+## Was steckt in `bundesliga.yaml`?
+
+Du solltest wissen, was du installierst. Die Datei hat vier Teile:
+
+| Teil | Was er tut | Wie oft |
+|---|---|---|
+| REST-Sensor `Bundesliga aktueller Spieltag` | fragt bei OpenLigaDB den laufenden Spieltag ab | stündlich |
+| Template `Bundesliga angezeigter Spieltag` | entscheidet, welcher Spieltag angezeigt wird (bleibt bis 23:59 am Tag des letzten regulären Spiels) | stündlich und um Mitternacht |
+| Template `Bundesliga Spieltagsdaten` | holt die Spiele des Spieltags und bereitet sie für die Karte auf | alle 30 s nur während laufender Spiele, sonst stündlich |
+| Template `Bundesliga Tabellendaten` | holt die Tabelle | nach Ergebnisänderungen, sonst stündlich |
+
+**Externe Adressen:** nur `api.openligadb.de` (Spieltag, Spiele, Tabelle). Die Karte lädt die Vereinslogos von OpenLigaDB, ein einzelnes Logo (Leverkusen) von Wikipedia, weil das Original nicht angezeigt wird.
+
+**Nicht enthalten:** keine Passwörter, keine API-Schlüssel, kein Konto, keine Daten aus deinem Home Assistant, die nach außen gehen.
+
 ## Warum so?
 
 - **Ein Package statt Einträge in der configuration.yaml:** alles an einer Stelle, leicht zu entfernen.
